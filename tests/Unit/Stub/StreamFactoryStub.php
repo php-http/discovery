@@ -1,6 +1,6 @@
 <?php
 
-namespace spec\Http\Discovery\Stub;
+namespace tests\Http\Discovery\Unit\Stub;
 
 use Http\Message\StreamFactory;
 

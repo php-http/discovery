@@ -1,6 +1,6 @@
 <?php
 
-namespace spec\Http\Discovery\Helper;
+namespace tests\Http\Discovery\Unit\Helper;
 
 use Http\Discovery\Strategy\DiscoveryStrategy;
 
