@@ -1,5 +1,0 @@
-suites:
-    discovery_suite:
-        namespace: Http\Discovery
-        psr4_prefix: Http\Discovery
-formatter.name: pretty

@@ -8,8 +8,5 @@
 /.travis.yml      export-ignore
 /behat.yml.dist   export-ignore
 /features/        export-ignore
-/phpspec.ci.yml   export-ignore
-/phpspec.yml.dist export-ignore
 /phpunit.xml.dist export-ignore
-/spec/            export-ignore
 /tests/           export-ignore
