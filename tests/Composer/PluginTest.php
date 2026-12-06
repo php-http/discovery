@@ -105,5 +105,28 @@ class PluginTest extends TestCase
         ], [], []];
 
         yield 'replace' => [$expected, $repo, $rootRequires, []];
+
+        $rootRequires = [
+            'php-http/discovery' => $link,
+            'psr/http-client-implementation' => $link,
+        ];
+        $expected = [['psr/http-client-implementation' => []], [], []];
+
+        $repo = new InstalledArrayRepository([new Package('cakephp/http', '4.6.7.0', '4.6.7')]);
+
+        yield 'cakephp-http' => [$expected, $repo, $rootRequires, []];
+
+        $package = new Package('cakephp/cakephp', '5.0.0.0', '5.0.0');
+        $package->setReplaces([
+            'cakephp/http' => new Link('cakephp/cakephp', 'cakephp/http', new Constraint('==', '5.0.0.0'), 'replaces', 'self.version'),
+        ]);
+        $repo = new InstalledArrayRepository([$package]);
+
+        yield 'cakephp-framework' => [$expected, $repo, $rootRequires, []];
+
+        $repo = new InstalledArrayRepository([new Package('cakephp/http', '3.10.5.0', '3.10.5')]);
+        $expected[0]['psr/http-client-implementation'] = ['symfony/http-client'];
+
+        yield 'cakephp-3' => [$expected, $repo, $rootRequires, []];
     }
 }

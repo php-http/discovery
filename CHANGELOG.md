@@ -1,5 +1,9 @@
 # Change Log
 
+## 1.22.0 - 2026-12-06
+
+- Discover CakePHP's native PSR-18 HTTP client.
+
 ## 1.21.0 - 2026-11-29
 
 - Discover guzzle 8
