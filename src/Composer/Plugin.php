@@ -70,6 +70,8 @@ class Plugin implements PluginInterface, EventSubscriberInterface
             'symfony/http-client' => ['psr/http-factory-implementation', 'psr/http-client'],
             'guzzlehttp/guzzle' => [],
             'kriswallsmith/buzz:^1' => [],
+            'cakephp/http:>=4' => [],
+            'cakephp/cakephp:>=4' => [],
         ],
         'psr/http-message-implementation' => [
             'php-http/discovery' => ['psr/http-factory-implementation'],
