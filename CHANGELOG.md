@@ -1,5 +1,10 @@
 # Change Log
 
+## 1.22.0 - 2026-12-22
+
+- Drop support for Composer 2.0 and 2.1. The plugin now requires `composer-plugin-api` ^1.0 || ^2.2.
+- Only `install` works with Composer 1.0, discovery is no longer supported - but packagist refuses composer 1 anyways.
+
 ## 1.21.0 - 2026-11-29
 
 - Discover guzzle 8

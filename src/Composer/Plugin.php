@@ -3,7 +3,6 @@
 namespace Http\Discovery\Composer;
 
 use Composer\Composer;
-use Composer\DependencyResolver\Pool;
 use Composer\EventDispatcher\EventSubscriberInterface;
 use Composer\Factory;
 use Composer\Installer;
@@ -147,6 +146,11 @@ class Plugin implements PluginInterface, EventSubscriberInterface
 
     public function postUpdate(Event $event)
     {
+        // Composer 1 is only supported for installing from a lock file, auto-installation needs the API of Composer 2.2
+        if (version_compare(PluginInterface::PLUGIN_API_VERSION, '2.2.0', '<')) {
+            return;
+        }
+
         $composer = $event->getComposer();
         $repo = $composer->getRepositoryManager()->getLocalRepository();
         $requires = [
@@ -194,7 +198,7 @@ class Plugin implements PluginInterface, EventSubscriberInterface
         $event->stopPropagation();
 
         $dispatcher = $composer->getEventDispatcher();
-        $disableScripts = !method_exists($dispatcher, 'setRunScripts') || !((array) $dispatcher)["\0*\0runScripts"];
+        $disableScripts = !((array) $dispatcher)["\0*\0runScripts"];
         $composer = Factory::create($event->getIO(), null, false, $disableScripts);
 
         /** @var Installer $installer */
@@ -214,9 +218,7 @@ class Plugin implements PluginInterface, EventSubscriberInterface
             $composer->getEventDispatcher(),
             $composer->getAutoloadGenerator()
         );
-        if (method_exists($installer, 'setPlatformRequirementFilter')) {
-            $installer->setPlatformRequirementFilter(((array) $trace['object'])["\0*\0platformRequirementFilter"]);
-        }
+        $installer->setPlatformRequirementFilter(((array) $trace['object'])["\0*\0platformRequirementFilter"]);
 
         if (0 !== $installer->run()) {
             file_put_contents(Factory::getComposerFile(), $composerJsonContents);
@@ -224,7 +226,7 @@ class Plugin implements PluginInterface, EventSubscriberInterface
             return;
         }
 
-        $versionSelector = new VersionSelector(ClassDiscovery::safeClassExists(RepositorySet::class) ? new RepositorySet() : new Pool());
+        $versionSelector = new VersionSelector(new RepositorySet());
         $updateComposerJson = false;
 
         foreach ($composer->getRepositoryManager()->getLocalRepository()->getPackages() as $package) {
@@ -246,7 +248,7 @@ class Plugin implements PluginInterface, EventSubscriberInterface
     public function getMissingRequires(InstalledRepositoryInterface $repo, array $requires, bool $isProject, array $pinnedAbstractions): array
     {
         $allPackages = [];
-        $devPackages = method_exists($repo, 'getDevPackageNames') ? array_fill_keys($repo->getDevPackageNames(), true) : [];
+        $devPackages = array_fill_keys($repo->getDevPackageNames(), true);
 
         // One must require "php-http/discovery"
         // to opt-in for auto-installation of virtual package implementations
@@ -462,9 +464,7 @@ EOPHP
         $lock = substr(Factory::getComposerFile(), 0, -4).'lock';
         $composerJson = file_get_contents(Factory::getComposerFile());
         $lockFile = new JsonFile($lock, null, $io);
-        $locker = ClassDiscovery::safeClassExists(RepositorySet::class)
-            ? new Locker($io, $lockFile, $composer->getInstallationManager(), $composerJson)
-            : new Locker($io, $lockFile, $composer->getRepositoryManager(), $composer->getInstallationManager(), $composerJson);
+        $locker = new Locker($io, $lockFile, $composer->getInstallationManager(), $composerJson);
 
         if (!$locker->isLocked()) {
             return;
