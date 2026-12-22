@@ -110,6 +110,7 @@ final class CommonClassesStrategy implements DiscoveryStrategy
                 'class' => [self::class, 'buzzInstantiate'],
                 'condition' => [\Buzz\Client\FileGetContents::class, \Buzz\Message\ResponseBuilder::class],
             ],
+            ['class' => CakePsr18::class, 'condition' => CakePsr18::class],
         ],
     ];
 
@@ -129,11 +130,9 @@ final class CommonClassesStrategy implements DiscoveryStrategy
     private static function getPsr18Candidates()
     {
         $candidates = self::$classes[Psr18Client::class];
-        $clients = self::$classes[HttpClient::class];
-        $clients[] = ['class' => CakePsr18::class, 'condition' => CakePsr18::class];
 
-        // Check the native CakePHP client and HTTPlug clients for PSR-18 support.
-        foreach ($clients as $c) {
+        // HTTPlug 2.0 clients implements PSR18Client too.
+        foreach (self::$classes[HttpClient::class] as $c) {
             if (!is_string($c['class'])) {
                 continue;
             }
