@@ -2,6 +2,7 @@
 
 namespace Http\Discovery\Strategy;
 
+use Cake\Http\Client as CakePsr18;
 use GuzzleHttp\Client as GuzzleHttp;
 use GuzzleHttp\Promise\Promise;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
@@ -128,9 +129,11 @@ final class CommonClassesStrategy implements DiscoveryStrategy
     private static function getPsr18Candidates()
     {
         $candidates = self::$classes[Psr18Client::class];
+        $clients = self::$classes[HttpClient::class];
+        $clients[] = ['class' => CakePsr18::class, 'condition' => CakePsr18::class];
 
-        // HTTPlug 2.0 clients implements PSR18Client too.
-        foreach (self::$classes[HttpClient::class] as $c) {
+        // Check the native CakePHP client and HTTPlug clients for PSR-18 support.
+        foreach ($clients as $c) {
             if (!is_string($c['class'])) {
                 continue;
             }
