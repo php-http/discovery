@@ -2,6 +2,7 @@
 
 namespace Http\Discovery\Strategy;
 
+use Cake\Http\Client as CakePsr18;
 use GuzzleHttp\Client as GuzzleHttp;
 use GuzzleHttp\Promise\Promise;
 use GuzzleHttp\Psr7\Request as GuzzleRequest;
@@ -109,6 +110,7 @@ final class CommonClassesStrategy implements DiscoveryStrategy
                 'class' => [self::class, 'buzzInstantiate'],
                 'condition' => [\Buzz\Client\FileGetContents::class, \Buzz\Message\ResponseBuilder::class],
             ],
+            ['class' => CakePsr18::class, 'condition' => CakePsr18::class],
         ],
     ];
 
