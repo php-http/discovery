@@ -343,4 +343,30 @@ class Psr17FactoryTest extends TestCase
         self::assertSame('plainfile', $server->getUploadedFiles()['file']->getStream()->getMetadata()['wrapper_type']);
         self::assertSame('PHP', $server->getUploadedFiles()['files']['file_0'][0]->getStream()->getMetadata()['wrapper_type']);
     }
+    public function testFromGlobalsUsesAuthorizationFromGivenServerParams()
+    {
+        $_SERVER['PHP_AUTH_USER'] = 'global-user';
+        $_SERVER['PHP_AUTH_PW'] = 'global-pass';
+
+        try {
+            $factory = new Psr17Factory();
+            $server = [
+                'REQUEST_METHOD' => 'GET',
+                'REQUEST_URI' => '/',
+                'HTTP_HOST' => 'example.org',
+                'PHP_AUTH_USER' => 'alice',
+                'PHP_AUTH_PW' => 'secret',
+            ];
+
+            $request = $factory->createServerRequestFromGlobals($server, [], [], [], []);
+            self::assertSame('Basic '.base64_encode('alice:secret'), $request->getHeaderLine('Authorization'));
+
+            unset($server['PHP_AUTH_USER'], $server['PHP_AUTH_PW']);
+            $request = $factory->createServerRequestFromGlobals($server, [], [], [], []);
+            self::assertSame('', $request->getHeaderLine('Authorization'));
+        } finally {
+            unset($_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW']);
+        }
+    }
+
 }
