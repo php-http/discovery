@@ -1,5 +1,9 @@
 # Change Log
 
+## 1.22.1
+
+- Fix `Psr17Factory::createServerRequestFromGlobals()` ignoring the `Authorization` header from the given server params.
+
 ## 1.22.0 - 2026-12-22
 
 - Drop support for Composer 2.0 and 2.1. The plugin now requires `composer-plugin-api` ^1.0 || ^2.2.
