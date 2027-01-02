@@ -1,6 +1,6 @@
 # Change Log
 
-## 1.22.1
+## 1.22.1 - 2027-01-02
 
 - Fix `Psr17Factory::createServerRequestFromGlobals()` ignoring the `Authorization` header from the given server params.
 
