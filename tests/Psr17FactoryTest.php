@@ -343,6 +343,7 @@ class Psr17FactoryTest extends TestCase
         self::assertSame('plainfile', $server->getUploadedFiles()['file']->getStream()->getMetadata()['wrapper_type']);
         self::assertSame('PHP', $server->getUploadedFiles()['files']['file_0'][0]->getStream()->getMetadata()['wrapper_type']);
     }
+
     public function testFromGlobalsUsesAuthorizationFromGivenServerParams()
     {
         $_SERVER['PHP_AUTH_USER'] = 'global-user';
@@ -368,5 +369,4 @@ class Psr17FactoryTest extends TestCase
             unset($_SERVER['PHP_AUTH_USER'], $_SERVER['PHP_AUTH_PW']);
         }
     }
-
 }
